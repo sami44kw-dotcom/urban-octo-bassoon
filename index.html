@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>مدرسة كونيكت</title>
+<style>
+  /* --- تصميم عام وعصري --- */
+  * { box-sizing: border-box; }
+  body {
+    font-family: "Cairo", sans-serif;
+    margin: 0; padding: 0;
+    background: linear-gradient(135deg, #004e92, #000428);
+    color: #fff; min-height: 100vh;
+    display: flex; justify-content: center; align-items: center;
+    flex-direction: column;
+    overflow-x: hidden;
+  }
+  .logo {
+    width: 120px; margin-bottom: 10px; animation: float 3s ease-in-out infinite;
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+  h1 { font-size: 2.5em; margin-bottom: 5px; }
+  p { margin-bottom: 30px; font-size: 1.3em; }
+  select, button {
+    padding: 12px 18px;
+    border-radius: 8px;
+    border: none;
+    margin: 10px;
+    font-size: 1em;
+    transition: all 0.3s ease;
+  }
+  select {
+    width: 220px;
+    background-color: #fff;
+    color: #000;
+  }
+  button {
+    background-color: #00b09b;
+    color: #fff;
+    cursor: pointer;
+  }
+  button:hover {
+    background-color: #00917c;
+    transform: scale(1.05);
+  }
+  /* --- لوحات التحكم --- */
+  .dashboard {
+    display: none;
+    max-width: 900px;
+    width: 95%;
+    background: #001d3d;
+    padding: 20px 30px;
+    border-radius: 12px;
+    box-shadow: 0 0 15px rgba(0,0,0,0.6);
+  }
+  .dashboard h2 {
+    margin-top: 0;
+    font-size: 2em;
+    border-bottom: 2px solid #00b09b;
+    padding-bottom: 10px;
+  }
+  ul {
+    list-style: none; padding: 0;
+  }
+  ul li {
+    font-size: 1.1em;
+    margin: 12px 0;
+    padding-left: 20px;
+    position: relative;
+  }
+  ul li::before {
+    content: "✔";
+    position: absolute;
+    left: 0;
+    color: #00b09b;
+  }
+  .back-btn {
+    margin-top: 25px;
+    padding: 12px 24px;
+    background: #ffc107;
+    color: #000;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.4s;
+  }
+  .back-btn:hover {
+    background: #e0a800;
+    transform: scale(1.1);
+  }
+  /* --- واجهات متجاوبة للهواتف --- */
+  @media (max-width: 600px) {
+    body, .dashboard {
+      width: 100%;
+      padding: 15px;
+    }
+    select, button {
+      width: 100%;
+      font-size: 1.1em;
+      margin: 8px 0;
+    }
+  }
+</style>
+</head>
+<body>
+
+<!-- صفحة الدخول -->
+<div id="loginPage" style="display: flex; flex-direction: column; align-items: center;">
+  <img src="logo.png" alt="شعار مدرسة كونيكت" class="logo" />
+  <h1>مدرسة كونيكت الثانوية</h1>
+  <p>اختر دورك للمتابعة داخل النظام</p>
+  <select id="roleSelect" aria-label="اختيار الدور">
+    <option value="">اختر الدور</option>
+    <option value="admin">👨‍💼 الإدارة</option>
+    <option value="teacher">👨‍🏫 المعلمين</option>
+    <option value="student">👨‍🎓 الطلاب</option>
+    <option value="parent">👨‍👩‍👦 أولياء الأمور</option>
+  </select>
+  <button onclick="enterSystem()">متابعة</button>
+</div>
+
+<!-- لوحات تحكم الأدوار -->
+<div id="adminPanel" class="dashboard" role="region" aria-label="لوحة تحكم الإدارة">
+  <h2>لوحة الإدارة</h2>
+  <ul>
+    <li>إدارة بيانات الطلاب والمعلمين</li>
+    <li>إنشاء الجداول الدراسية والامتحانات</li>
+    <li>متابعة الحضور والغياب والاستئذان</li>
+    <li>تسجيل المخالفات السلوكية وإشعار أولياء الأمور</li>
+    <li>إصدار تقارير أكاديمية وسلوكية وإدارية بصيغة PDF</li>
+    <li>لوحة تحكم مع رسوم بيانية وإحصائيات</li>
+  </ul>
+  <button class="back-btn" onclick="goHome()">الرجوع</button>
+</div>
+
+<div id="teacherPanel" class="dashboard" role="region" aria-label="لوحة تحكم المعلمين">
+  <h2>لوحة المعلمين</h2>
+  <ul>
+    <li>رفع الدروس والواجبات إلكترونيًا</li>
+    <li>تسجيل الدرجات ومتابعة الطلاب</li>
+    <li>إدارة الحصص وتسجيل الحضور</li>
+    <li>إرسال الملاحظات للطلاب أو أولياء الأمور</li>
+    <li>الإشراف على المنتدى الطلابي</li>
+  </ul>
+  <button class="back-btn" onclick="goHome()">الرجوع</button>
+</div>
+
+<div id="studentPanel" class="dashboard" role="region" aria-label="لوحة تحكم الطلاب">
+  <h2>لوحة الطلاب</h2>
+  <ul>
+    <li>الاطلاع على الجداول والامتحانات</li>
+    <li>استلام ورفع الواجبات إلكترونيًا</li>
+    <li>معرفة الدرجات والتقارير الأكاديمية والسلوكية</li>
+    <li>المشاركة في المنتدى الطلابي</li>
+  </ul>
+  <button class="back-btn" onclick="goHome()">الرجوع</button>
+</div>
+
+<div id="parentPanel" class="dashboard" role="region" aria-label="لوحة تحكم أولياء الأمور">
+  <h2>لوحة أولياء الأمور</h2>
+  <ul>
+    <li>متابعة مستوى الأبناء (الدرجات + الحضور + السلوك)</li>
+    <li>استلام التنبيهات والإعلانات المدرسية</li>
+    <li>التواصل مع المعلمين أو الإدارة</li>
+    <li>الحصول على تقارير أبنائهم بصيغة PDF</li>
+  </ul>
+  <button class="back-btn" onclick="goHome()">الرجوع</button>
+</div>
+
+<script>
+// التحكم بالتنقل بين الصفحات
+function enterSystem() {
+  const role = document.getElementById("roleSelect").value;
+  if (!role) {
+    alert("الرجاء اختيار الدور أولاً.");
+    return;
+  }
+  document.getElementById("loginPage").style.display = "none";
+  document.getElementById(role + "Panel").style.display = "block";
+}
+
+function goHome() {
+  const panels = document.querySelectorAll(".dashboard");
+  panels.forEach(panel => (panel.style.display = "none"));
+  document.getElementById("loginPage").style.display = "flex";
+}
+</script>
+
+</body>
+</html>
